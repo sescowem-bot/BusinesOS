@@ -8,6 +8,7 @@ export async function updateNotificationRead(id:string,read:boolean){
  const {error}=await client.rpc('set_notification_read',{p_id:id,p_read:read});
  if(error)throw new Error('Could not update notification.');
  revalidatePath('/notifications');
+ revalidatePath('/(dashboard)','layout');
 }
 export async function updateNotificationPreferences(form:FormData){
  const client=await getServerSupabase();if(!client)return;
