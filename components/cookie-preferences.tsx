@@ -47,7 +47,6 @@ export function CookiePreferences(){
     </div><Link href="/cookies" className="bo-cookie-banner-link">Read our Cookie Notice</Link>
    </div>
   </aside>}
-  {publicArea&&decision!==null&&<button className="bo-cookie-floating-trigger" type="button" onClick={()=>{setReduceMotion(getCookie(MOTION_COOKIE)==='reduce');setOpen(true);}} aria-label="Review cookie preferences"><Cookie size={15} aria-hidden="true"/> Cookie settings</button>}
   <dialog ref={modal} className="bo-cookie-dialog bo-cookie-dialog-v3" aria-labelledby="bo-cookie-heading" aria-describedby="bo-cookie-description" onClose={()=>setOpen(false)} onCancel={()=>setOpen(false)}>
    <div className="bo-cookie-dialog-top"><span className="bo-cookie-dialog-icon" aria-hidden="true"><ShieldCheck size={23}/></span><button type="button" className="bo-cookie-close" onClick={()=>setOpen(false)} aria-label="Close cookie settings"><X size={20}/></button></div>
    <span className="bo-cookie-eyebrow">BUSINESSOS PRIVACY CENTRE</span><h2 id="bo-cookie-heading">Your cookie preferences</h2>
