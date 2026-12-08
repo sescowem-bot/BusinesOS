@@ -14,7 +14,7 @@ function applyMotion(reduce:boolean){document.documentElement.dataset.boMotion=r
 export function CookieSettingsButton({className=''}:{className?:string}){return <button type="button" className={className} onClick={()=>window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}>Cookie settings</button>;}
 export function CookiePreferences(){
  const pathname=usePathname();
- const publicArea=!/^\/(login|signup|forgot-password|reset-password|auth|admin|dashboard|settings|upgrade|orders|customers|expenses|inventory|pos|accounting|reports|tax|tax-centre|tax-compliance|products|communications|onboarding|renewals|notifications|invoices|payments|receivables|returns|tasks|purchasing|wholesale|growth|insights|exports|retail-reports|team)(?:\/|$)/.test(pathname||'');
+ const publicArea=!/^\/(login|signup|forgot-password|reset-password|auth|logout|invitation|account|admin|dashboard|settings|upgrade|orders|customers|expenses|inventory|pos|accounting|reports|tax|tax-centre|tax-compliance|tax-profile|products|communications|onboarding|renewals|notifications|invoices|payments|receivables|returns|tasks|purchasing|wholesale|growth|insights|exports|retail-reports|team|automations|campaigns|getting-started|marketplace|partners|quotes|support)(?:\/|$)/.test(pathname||'');
  const modal=useRef<HTMLDialogElement>(null);
  const [ready,setReady]=useState(false);
  const [decision,setDecision]=useState<Choice|null>(null);
