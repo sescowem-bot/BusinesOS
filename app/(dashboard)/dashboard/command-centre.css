@@ -20,3 +20,24 @@
  .command-activation{padding:16px;align-items:stretch}.command-activation .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.command-metric{transition:none}}
+
+/* Financial-first dashboard refresh */
+.command-period-label{display:inline-flex;align-items:center;min-height:42px;padding:0 13px;border:1px solid #dce6eb;border-radius:10px;background:#fff;color:#536c7e;font-size:10px;font-weight:850;letter-spacing:.09em}
+.command-performance-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;border:1px solid #dfe8ed;border-radius:17px;background:#fff;box-shadow:0 5px 18px #173d5808}
+.command-performance-strip>div{display:grid;align-content:start;gap:9px;min-width:0;padding:19px 21px;border-right:1px solid #e9eff2}
+.command-performance-strip>div:last-child{border-right:0}
+.command-performance-strip span{font-size:11px;font-weight:750;color:#647c8e}
+.command-performance-strip strong{font-size:clamp(20px,2vw,29px);line-height:1.15;letter-spacing:-.045em;color:#153b56;overflow-wrap:anywhere}
+.command-performance-strip small{font-size:10px;line-height:1.45;color:#8798a5}
+.command-comparison{padding-bottom:19px}
+.command-comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.command-comparison-row{display:grid;gap:9px;min-width:0;padding:14px;border:1px solid #e7edf0;border-radius:12px;background:#fbfcfd}
+.command-comparison-row>span{font-size:11px;font-weight:800;color:#526e81}
+.command-comparison-row>strong{font-size:17px;letter-spacing:-.025em;color:#173e58;overflow-wrap:anywhere}
+.command-comparison-row>small{font-size:10px;color:#8293a0}
+.command-bars{height:8px;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.command-bars i,.command-bars b{display:block;height:4px;max-width:100%;border-radius:10px;background:#b9c9d2}
+.command-bars b{background:#168363}
+.command-comparison .command-footnote{margin-top:14px}
+@media(max-width:1000px){.command-performance-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.command-performance-strip>div:nth-child(2){border-right:0}.command-performance-strip>div:nth-child(-n+2){border-bottom:1px solid #e9eff2}}
+@media(max-width:640px){.command-performance-strip{border-radius:13px}.command-performance-strip>div{padding:14px}.command-performance-strip strong{font-size:clamp(17px,5vw,23px)}.command-comparison-grid{grid-template-columns:1fr}.command-period-label{flex:1;justify-content:center}.command-heading .command-actions{display:flex;flex-wrap:wrap}}
