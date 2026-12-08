@@ -34,9 +34,9 @@ export function CookiePreferences(){
   putCookie(COOKIE_NAME,choice);if(reduced)putCookie(MOTION_COOKIE,'reduce');else putCookie(MOTION_COOKIE,'',0);
   applyMotion(reduced);setReduceMotion(reduced);setDecision(choice);setFeedback('Your cookie preferences were saved.');setOpen(false);
  }
- if(!ready||!publicArea)return null;
+ if(!ready)return null;
  return <>
-  {decision===null&&<aside className="bo-cookie-banner bo-cookie-banner-v4" aria-label="Cookie choices" role="region">
+  {publicArea&&decision===null&&<aside className="bo-cookie-banner bo-cookie-banner-v4" aria-label="Cookie choices" role="region">
    <div className="bo-cookie-icon" aria-hidden="true"><Cookie size={21}/></div><div className="bo-cookie-banner-copy">
     <span className="bo-cookie-eyebrow">YOUR PRIVACY</span><strong>Choose your cookie preferences</strong>
     <p>We use essential cookies to keep BusinessOS secure and working. Optional analytics and advertising cookies are not currently in use. You can change your choice at any time.</p>
@@ -47,7 +47,7 @@ export function CookiePreferences(){
     </div><Link href="/cookies" className="bo-cookie-banner-link">Read our Cookie Notice</Link>
    </div>
   </aside>}
-  {decision!==null&&<button className="bo-cookie-floating-trigger" type="button" onClick={()=>{setReduceMotion(getCookie(MOTION_COOKIE)==='reduce');setOpen(true);}} aria-label="Review cookie preferences"><Cookie size={15} aria-hidden="true"/> Cookie settings</button>}
+  {publicArea&&decision!==null&&<button className="bo-cookie-floating-trigger" type="button" onClick={()=>{setReduceMotion(getCookie(MOTION_COOKIE)==='reduce');setOpen(true);}} aria-label="Review cookie preferences"><Cookie size={15} aria-hidden="true"/> Cookie settings</button>}
   <dialog ref={modal} className="bo-cookie-dialog bo-cookie-dialog-v3" aria-labelledby="bo-cookie-heading" aria-describedby="bo-cookie-description" onClose={()=>setOpen(false)} onCancel={()=>setOpen(false)}>
    <div className="bo-cookie-dialog-top"><span className="bo-cookie-dialog-icon" aria-hidden="true"><ShieldCheck size={23}/></span><button type="button" className="bo-cookie-close" onClick={()=>setOpen(false)} aria-label="Close cookie settings"><X size={20}/></button></div>
    <span className="bo-cookie-eyebrow">BUSINESSOS PRIVACY CENTRE</span><h2 id="bo-cookie-heading">Your cookie preferences</h2>
